@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dean Koontz</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F6F1;--s:#E9EEE8;--em:#0B5D45;--deep:#073B2C;--t:#15201B;--mu:#5D6B63;--h:#15201B1a;--o:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--t);font:18px/1.65 Geist,sans-serif;overflow-x:clip}
+h1,h2,h3,.bd{font-family:'Bodoni Moda',serif;font-weight:500;line-height:.95}h1{font-size:clamp(64px,12vw,190px)}h2{font-size:clamp(42px,6vw,96px)}h3{font-size:clamp(28px,3.4vw,48px)}em,a{color:var(--em)}p{max-width:62ch}
+.l{font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
+.btn{display:inline-block;background:var(--em);color:var(--bg);padding:13px 24px;text-decoration:none;font-weight:500;font-size:15px;transition:transform .4s var(--o)}.btn:hover{transform:scale(1.03)}
+.sec{padding:130px 7vw}.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}.mid{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}
+#brand{position:fixed;top:22px;left:24px;z-index:62;font:500 24px 'Bodoni Moda';text-decoration:none;color:var(--t);background:var(--bg);padding:2px 10px}
+#burger{position:fixed;top:18px;right:18px;z-index:62;width:52px;height:44px;border:0;background:var(--bg);cursor:pointer}#burger i{position:absolute;left:12px;width:28px;height:2px;background:var(--t);top:17px;transition:.4s var(--o)}#burger i+i{top:26px}
+.open{overflow:hidden}.open #burger,.open #brand{background:var(--deep);color:var(--bg)}.open #burger i{background:var(--bg);top:21px;rotate:45deg}.open #burger i+i{rotate:-45deg}
+#menu{position:fixed;inset:0;height:100svh;z-index:60;background:var(--deep);display:grid;grid-template-columns:1.4fr 1fr;align-items:center;padding:90px 7vw 30px;transform:translateY(-100%);visibility:hidden;transition:transform .8s var(--o),visibility 0s .8s}.open #menu{transform:none;visibility:visible;transition:transform .8s var(--o)}
+#menu a{display:block;overflow:clip;font:500 clamp(48px,10vh,110px)/1.1 'Bodoni Moda';color:var(--bg);text-decoration:none}#menu a span{display:block;transform:translateY(110%);transition:transform 1s var(--o) var(--d)}.open #menu a span{transform:none}#menu a:hover{font-style:italic}
+#peek{width:220px;justify-self:center;opacity:0;transition:opacity .4s}
+.c{aspect-ratio:2/3;background:var(--em) center/cover;color:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font:500 clamp(11px,1.3vw,22px)/1.15 'Bodoni Moda';box-shadow:0 12px 26px #15201b2e;border:1px solid #F7F6F155}
+.ph{background:var(--s) center/cover;color:var(--mu);display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;border:1px solid var(--h)}
+#hero{height:300vh}#hero .pin{display:flex;align-items:center;justify-content:center}
+#me{position:relative;z-index:10;width:min(24vw,330px);height:58svh;border-radius:999px 999px 0 0}
+#hero h1{position:absolute;top:42%;z-index:12;pointer-events:none}#w1{right:62%}#w2{left:62%}#top{position:absolute;top:13%}#tag{position:absolute;bottom:4%;font:italic 500 clamp(22px,3vw,40px) 'Bodoni Moda';opacity:0;transition:opacity .8s,transform 1s var(--o);transform:translateY(30px)}#tag.on{opacity:1;transform:none}
+.orb{position:absolute;left:50%;top:50%;width:min(9vw,130px);margin:calc(min(9vw,130px)*-.75) 0 0 calc(min(9vw,130px)*-.5);opacity:0}
+#about{height:200vh}#bio{font:500 clamp(24px,3vw,42px)/1.3 'Bodoni Moda';max-width:26em}#bio span{opacity:.12}.nums{display:flex;gap:8vw;margin:30px 0}.nums b{display:block;font:500 clamp(48px,7vw,100px)/1 'Bodoni Moda';color:var(--em)}
+#new{height:240vh}#card{position:absolute;inset:0;background:var(--deep)}#new .mid{color:var(--bg);isolation:isolate}#new .mid>*:not(#card){position:relative}#new .l{color:var(--bg)}
+.book3{width:min(240px,46vw);aspect-ratio:2/3;transform-style:preserve-3d;margin:20px 0;position:relative}.book3>*{position:absolute;top:0;height:100%}.book3 .c{width:100%;transform:translateZ(24px)}.spine{width:48px;left:-24px;transform:rotateY(-90deg);background:var(--em);writing-mode:vertical-rl;font:500 13px 'Bodoni Moda';text-align:center;line-height:48px;border:1px solid #F7F6F155}
+.m{display:block;overflow:clip;padding-bottom:.08em}.m>span{display:block;transform:translateY(105%);transition:transform 1s var(--o)}.on .m>span,.m.on>span{transform:none}.on .m+.m>span{transition-delay:.08s}.on .m+.m+.m>span{transition-delay:.16s}
+#worlds{display:grid;grid-template-columns:1fr 1.5fr;gap:5vw;padding:0 7vw}#worlds>.pin{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px}#p2{width:100%;max-width:360px;height:62svh}
+.card{position:sticky;height:min(500px,74svh);margin-bottom:14vh;background:var(--s);border:1px solid var(--h);padding:34px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;transform-origin:top}
+.fan{align-self:center;position:relative;width:150px;height:225px}.fan .c{position:absolute;inset:0;transform-origin:50% 100%}
+.links{grid-column:2;padding:30px 0 100px}.links a{display:block;margin-bottom:16px}
+#praise{min-height:100svh}#rule{width:0;height:1px;background:var(--em);margin-bottom:40px;transition:width 1.4s var(--o)}.on #rule{width:min(400px,70vw)}blockquote{font:italic 500 clamp(32px,5vw,70px)/1.15 'Bodoni Moda'}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:4vw;padding:34px 0;border-top:1px solid var(--h);text-decoration:none;color:var(--t);transition:border-color .4s,opacity 1s,transform 1s var(--o);opacity:0;transform:translateY(40px)}.row.on{opacity:1;transform:none}.row:hover{border-color:var(--em)}.row p{color:var(--mu)}
+#cur{position:fixed;left:0;top:0;width:180px;height:130px;pointer-events:none;z-index:40;opacity:0;transition:opacity .3s}
+#faq{height:240vh}#faq .wrap{max-width:860px;position:relative;margin:auto}#ans{margin-top:30px}#ans span{opacity:0;transition:opacity 1s var(--o)}#ans span.on{opacity:1}#big{position:absolute;right:100%;margin-right:30px;top:45%;font:500 100px 'Bodoni Moda';color:var(--em);opacity:0;transition:.6s}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:40px 0}.tile{border:1px solid var(--h);background:var(--s);min-height:280px;padding:28px;text-decoration:none;color:var(--t);display:flex;flex-direction:column;justify-content:flex-end;gap:14px;clip-path:inset(0 0 100% 0);transition:clip-path 1.1s var(--o)}.tile.on{clip-path:inset(0)}
+.wave{display:flex;gap:4px;height:40px;align-items:center}.wave i{width:2px;background:var(--em);height:var(--h2)}.tile:hover .wave i{animation:w .9s ease-in-out var(--d) infinite alternate}@keyframes w{to{transform:scaleY(.3)}}
+#strip{display:flex;gap:16px;width:max-content;margin-bottom:20px}#strip .ph{width:280px;height:190px}.clip{overflow:clip}
+footer{background:var(--deep);color:var(--bg);padding:120px 24px 30px;text-align:center}#shelf{display:flex;justify-content:center;align-items:flex-end;height:250px;border-bottom:3px solid var(--bg)}#shelf div{width:42px;height:var(--hh);margin:0 var(--g,20px);background:var(--em);border:1px solid #F7F6F166;writing-mode:vertical-rl;font:500 13px/40px 'Bodoni Moda';white-space:nowrap;overflow:clip}footer svg{width:100%;margin-top:20px}
+@media(max-width:800px){#menu{grid-template-columns:1fr}#peek,#cur{display:none}#me{width:54vw;height:46svh}#hero h1{font-size:64px}#w1{right:52%;top:20%}#w2{left:52%;top:20%}#top{top:11%;padding:0 20px;text-align:center}#tag{text-align:center;font-size:22px}.orb{width:56px;margin:-42px 0 0 -28px}
+#worlds{grid-template-columns:1fr;padding:80px 20px 0}#worlds>.pin{position:static;height:auto;margin-bottom:30px}#p2{height:380px}.links{grid-column:1}.card{padding:22px}.row,.tiles{grid-template-columns:1fr}#big{position:static;display:block;margin:0;font-size:64px}#shelf div{width:30px;--g:6px!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#hero,#about,#new,#faq{height:auto}.pin{position:static;height:auto;min-height:100svh}#hero .pin{position:relative}.orb{display:none}.card{position:static}#hero h1{top:22%}}
+</style></head><body>
+<a id="brand" href="#hero">Dean Koontz</a><button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+<div id="menu"><nav></nav><div id="peek" class="c"></div></div><div id="cur" class="ph"></div>
+
+<section id="hero"><div class="pin"><p id="top" class="l">International Bestselling Master of Suspense</p><h1 id="w1">Dean</h1><div id="me" class="ph">Portrait of Dean Koontz<br>(photo to come)</div><h1 id="w2"><em>Koontz</em></h1><p id="tag">500 million books. One imagination.</p></div></section>
+
+<section id="about"><div class="pin mid"><p id="bio">When he was a senior in college, Dean Koontz won an Atlantic Monthly fiction competition and has been writing ever since. His books are published in 38 languages and he has sold over 500 million copies to date.</p><div class="nums"><div><b data-n="38">0</b><span class="l">Languages</span></div><div><b data-n="500">0</b><span class="l">Copies sold</span></div></div><a class="btn" href="https://www.deankoontz.com/about/about-dean/">Read more</a></div></section>
+
+<section id="new"><div class="pin mid"><div id="card"></div><p class="l">The new novel</p><div class="book3" id="b3"><div class="spine">A Storm So Bright and Beautiful</div><div class="c" data-img="storm">A Storm So Bright and Beautiful</div></div><div id="title"><h3><span class="m"><span>A Storm So Bright</span></span><span class="m"><span>and <i>Beautiful</i></span></span></h3><br><a class="btn" href="https://us.amazon.com/Storm-So-Bright-Beautiful/dp/1662540965">View on Amazon</a></div></div></section>
+
+<section id="worlds"><div class="pin"><div id="p2" class="ph">Second portrait<br>(photo to come)</div><p class="l" id="count">01 / 07</p></div><div id="cards"><h2 class="rv" style="padding:100px 0 40px"><span class="m"><span>The <em>worlds</em> of</span></span><span class="m"><span>Dean Koontz</span></span></h2></div>
+<div class="links"><a href="https://www.deankoontz.com/books/all-books/">View all books</a><a href="https://www.deankoontz.com/books/collectors/">For collectors: From David Axton to Writing Popular Fiction, this authoritative list provides information on all aspects of Dean's writing.</a></div></section>
+
+<section id="praise" class="mid rv"><div id="rule"></div><blockquote><span class="m"><span>Dean Koontz is not just</span></span><span class="m"><span>a master of our darkest <em>dreams</em>,</span></span><span class="m"><span>but also a literary juggler.</span></span></blockquote><p class="l" style="margin-top:30px">The Times (London)</p></section>
+
+<section id="journal" class="sec"><h2 class="rv"><span class="m"><span>From the <em>desk</em> of Dean</span></span></h2><br><div id="rows"></div></section>
+
+<section id="faq"><div class="pin mid" style="text-align:left"><div class="wrap"><p class="l">In his words · Allison, Pennsylvania</p><h3>As a young writer, did you encounter <em>rejection?</em></h3><div id="ans"><span>I sold the first short story I wrote. </span><span id="s75">Then I received over 75 rejections before making another sale. </span><span>My first four novels were never published. </span><span>Later, after I’d been selling genre fiction routinely, I wrote a mainstream novel, ALL OTHER MEN. </span><span>Editors sent me enthusiastic letters about it, said they loved it, but turned it… <a href="https://www.deankoontz.com/faq-categories/writing/#q-4048">Keep reading</a></span></div><div id="big">0</div></div></div></section>
+
+<section id="media" class="sec"><h2 class="rv"><span class="m"><span><em>Media</em></span></span></h2><div class="tiles">
+<a class="tile" href="https://www.deankoontz.com/av-types/audio-excerpts/"><div class="wave"></div><h3>Audio excerpts</h3><span>Featuring Nameless and Memories of Tomorrow</span></a>
+<a class="tile" href="https://www.deankoontz.com/av-types/podcasts/"><h3>Podcasts</h3></a>
+<a class="tile" href="https://www.deankoontz.com/for-fans/"><h3>For fans</h3><span>Wallpapers and downloads from the works of Dean Koontz</span></a></div>
+<div class="clip"><div id="strip"></div></div><a href="https://www.deankoontz.com/photo-gallery/">More photos</a></section>
+
+<section id="connect" class="sec mid" style="background:var(--s)"><h2 class="rv"><span class="m"><span>Stay <em>connected.</em></span></span></h2><br><p>Get up-to-date messages from Dean Koontz delivered to your inbox. Any information you provide will not be used for other commercial purposes and will not be sold, rented, leased or forwarded to any third party.</p><br><a class="btn" href="https://www.deankoontz.com/connect/#newsletter">Join the newsletter</a><br><p>Press inquiries: <a href="mailto:dk-publicity@amazon.com">dk-publicity@amazon.com</a></p><p><a href="https://www.facebook.com/pages/Dean-Koontz/73471584706">Facebook</a> · <a href="https://instagram.com/deankoontzofficial/">Instagram</a> · <a href="https://www.goodreads.com/author/show/9355.Dean_Koontz">Goodreads</a> · <a href="https://twitter.com/deankoontz">Twitter</a></p></section>
+
+<footer><div id="shelf"></div><svg viewBox="0 0 1000 150"><text x="5" y="125" textLength="990" lengthAdjust="spacingAndGlyphs" font-family="Bodoni Moda" font-size="150" font-weight="500" fill="#F7F6F1">Dean Koontz</text></svg><p>© 2026 Dean Koontz.</p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+// ADD IMAGE PATHS HERE
+const IMG={portrait:"",portrait2:"",storm:"",hero:[],series:{},journal:[],photos:[]};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cl=v=>Math.min(1,Math.max(0,v)),mix=(a,b,t)=>a+(b-a)*t;
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(pointer:fine)').matches,root=document.documentElement,mob=()=>innerWidth<=800;
+const put=(e,s)=>{if(s){e.style.backgroundImage=`url("${s}")`;e.textContent=''}};
+const S=[["Odd Thomas","odd-thomas"],["Jane Hawk","jane-hawk"],["Frankenstein","frankenstein"],["Nameless","nameless"],["Standalones","standalones"],["Trixie & Anna","trixie-anna"],["Comics / Manga","comics-manga"]];
+const names=[...S.map(s=>s[0]),"A Storm So Bright and Beautiful","Memories of Tomorrow"];
+
+$('#cards').insertAdjacentHTML('beforeend',S.map((s,i)=>`<article class="card" style="top:${70+i*14}px"><h3>${s[0]}</h3><div class="fan">${`<div class="c">${s[0]}</div>`.repeat(3)}</div><a class="btn" href="https://www.deankoontz.com/book-series/${s[1]}">Explore the series</a></article>`).join(''));
+$$('.card').forEach((c,i)=>c.querySelectorAll('.c').forEach((e,j)=>put(e,(IMG.series[S[i][1]]||[])[j])));
+$('#hero .pin').insertAdjacentHTML('beforeend',names.map(n=>`<div class="c orb">${n}</div>`).join(''));
+$$('.orb').forEach((e,i)=>put(e,IMG.hero[i]));
+$('#shelf').innerHTML=names.map((n,i)=>`<div style="--hh:${200+(i*37)%45}px">${n}</div>`).join('');
+
+const J=[["Hopefully, a newsletter exclusive and what I am currently writing","Well, as was the case last month, I’m more frantic than a three-legged rabbit in a dog race. I’ve been so enchanted by the novel…","hopefully-a-newsletter-exclusive-and-what-i-am-currently-writing"],["A Storm So Bright and Beautiful: cover reveal","Turmoil here in Koontzland struck just as I was about to write this month’s newsletter. Be not concerned. Everyone here is safe and well.","a-storm-so-bright-and-beautiful-cover-reveal"],["From Art Linkletter’s couch to a writer’s observations","There used to be a very popular two-hour daytime TV show called “Art Linkletter’s House Party.” It ran for twenty years…","from-art-linkletters-couch-to-a-writers-observations"]];
+$('#rows').innerHTML=J.map(j=>`<a class="row" href="https://www.deankoontz.com/${j[2]}/"><h3>${j[0]}</h3><p>“${j[1]}”</p></a>`).join('');
+const cur=$('#cur');$$('.row').forEach((r,i)=>{r.onmouseenter=()=>{if(!fine||mob())return;cur.textContent='Image to come';cur.style.backgroundImage='';put(cur,IMG.journal[i]);cur.style.opacity=1};r.onmouseleave=()=>cur.style.opacity=0});
+addEventListener('mousemove',e=>cur.style.transform=`translate(${e.clientX+24}px,${e.clientY-65}px)`);
+$('.wave').innerHTML=Array.from({length:32},(_,i)=>`<i style="--h2:${8+Math.abs(Math.sin(i*1.7))*30}px;--d:${i%8*.08}s"></i>`).join('');
+$('#strip').innerHTML=Array.from({length:7},(_,i)=>`<div class="ph">Photo ${i+1} to come</div>`).join('');
+$$('#strip .ph').forEach((e,i)=>put(e,IMG.photos[i]));
+put($('#me'),IMG.portrait);put($('#p2'),IMG.portrait2);put($('#b3 .c'),IMG.storm);
+
+let lenis;if(!rm&&window.Lenis)lenis=new Lenis({lerp:.09});
+const menu=$('#menu'),burger=$('#burger'),peek=$('#peek');
+$('#menu nav').innerHTML=[["About","about"],["Books","worlds"],["Media","media"],["Journal","journal"],["Connect","connect"]].map((m,i)=>`<a href="#${m[1]}"><span style="--d:${.3+i*.08}s">${m[0]}</span></a>`).join('');
+function toggle(o){root.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);peek.style.opacity=0;lenis&&(o?lenis.stop():lenis.start())}
+burger.onclick=()=>toggle(!root.classList.contains('open'));addEventListener('keydown',e=>e.key=='Escape'&&toggle(false));
+$$('#menu a').forEach((a,i)=>a.onmouseenter=()=>{peek.textContent=names[i];peek.style.backgroundImage='';put(peek,IMG.hero[i]);peek.style.opacity=1});
+$$('#menu a,#brand').forEach(a=>a.onclick=e=>{e.preventDefault();toggle(false);const t=$(a.hash);lenis?lenis.scrollTo(t):t.scrollIntoView()});
+
+const bio=$('#bio');bio.innerHTML=bio.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const ws=$$('#bio span');
+const io=new IntersectionObserver(x=>x.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{threshold:.3});$$('.rv,.row,.tile').forEach(e=>io.observe(e));
+
+// scroll values pass through a spring (stiffness 90, damping 28, mass .6)
+const sp={};function spring(k,target,dt){const s=sp[k]||(sp[k]={x:target,v:0});s.v+=(-90*(s.x-target)-28*s.v)/.6*dt;s.x+=s.v*dt;return s.x}
+const prog=s=>{const r=$(s).getBoundingClientRect();return cl(-r.top/Math.max(1,r.height-innerHeight))};
+const enter=el=>cl((innerHeight-el.getBoundingClientRect().top)/innerHeight);
+let last=0;
+function frame(t){lenis&&lenis.raf(t);const dt=Math.min(.02,(t-last)/1000||.016);last=t;const W=innerWidth,H=innerHeight,m=mob();
+if(rm){ws.forEach(w=>w.style.opacity=1);$$('[data-n]').forEach(e=>e.textContent=e.dataset.n+(e.dataset.n==500?'M+':''));$('#title').className='on';$$('#ans span').forEach(e=>e.classList.add('on'));$('#big').textContent=75;$('#big').style.opacity=1;$('#tag').className='on';$('#shelf').style.setProperty('--g','1px');return}
+// hero
+const h=spring('h',prog('#hero'),dt),a=cl(h/.35),o=cl((h-.35)/.45),f=cl((h-.8)/.18);
+$('#w1').style.transform=`translateX(${-a*W*(m?.04:.09)}px)`;$('#w2').style.transform=`translateX(${a*W*(m?.04:.09)}px)`;
+$('#w1').style.opacity=$('#w2').style.opacity=1-cl(o*4);$('#me').style.transform=`scale(${1+.07*a})`;$('#top').style.opacity=1-f;
+const orbs=$$('.orb'),n=m?5:9;orbs.forEach((e,i)=>{if(i>=n){e.style.display='none';return}e.style.display='';
+const show=cl(o*(n+2)-i),ang=i/n*6.283+o*4.5,z=Math.cos(ang);
+const x=mix(Math.sin(ang)*W*(m?.38:.32)*show,(i-(n-1)/2)*(m?62:Math.min(W*.095,140)),f),y=mix(z*H*(m?.04:.09),H*.3,f),s=mix(.8+.25*z,m?1:.8,f);
+e.style.transform=`perspective(900px) translate(${x}px,${y}px) rotateY(${-Math.sin(ang)*12*(1-f)}deg) scale(${s})`;
+e.style.opacity=cl(show*3);e.style.zIndex=z<0&&f<.5?5:15;e.style.filter=z<0?`blur(${-z*2*(1-f)}px)`:''});
+$('#tag').classList.toggle('on',h>.96);
+// about
+const b=spring('b',prog('#about'),dt);ws.forEach((w,i)=>w.style.opacity=.12+.88*cl(b/.7*ws.length-i));
+$$('[data-n]').forEach(e=>{const v=Math.round(cl((b-.5)/.35)*e.dataset.n);e.textContent=v+(e.dataset.n==500?'M+':'')});
+// new novel
+const g=spring('g',enter($('#new')),dt),q=spring('q',prog('#new'),dt),turn=cl(q/.7);
+$('#card').style.clipPath=`inset(${(1-g)*10}% ${(1-g)*8}% round ${(1-g)*40}px)`;
+$('#b3').style.transform=`perspective(1400px) rotateY(${-85+75*turn}deg)`;$('#title').className=turn>.98?'on':'';$('#title').style.visibility=turn>.98?'visible':'hidden';
+// series
+const cards=$$('.card');let active=0;cards.forEach((c,i)=>{const r=c.getBoundingClientRect(),nx=cards[i+1];if(r.top<H*.55)active=i;
+const p=spring('c'+i,nx?cl((H-nx.getBoundingClientRect().top)/(H-90)):0,dt),fan=spring('f'+i,cl((H-r.top)/(H*.7)),dt);
+c.style.transform=`scale(${1-.05*p})`;c.style.opacity=1-.4*p;
+c.querySelectorAll('.c').forEach((e,j)=>e.style.transform=`translateX(${(j-1)*fan*(m?55:110)}px) rotate(${(j-1)*fan*9}deg)`)});
+$('#count').textContent=`0${active+1} / 07`;
+// faq
+const k=prog('#faq');$$('#ans span').forEach((s,i)=>s.classList.toggle('on',k>.25+i*.12));
+const c75=spring('n',cl((k-.37)/.2),dt);$('#big').textContent=Math.round(c75*75);$('#big').style.opacity=k>.36?1:0;
+$('#strip').style.transform=`translateX(${-spring('s',enter($('#strip')),dt)*Math.max(0,$('#strip').scrollWidth-W*.86)}px)`;
+const sh=$('#shelf'),end=spring('e',cl((H-sh.getBoundingClientRect().top)/(H*.6)),dt);sh.style.setProperty('--g',mix(m?6:20,.5,end)+'px');
+$$('#shelf div').forEach(d=>d.style.margin=`0 ${mix(m?5:22,.5,end)}px`);
+}
+function loop(t){frame(t);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+</script></body></html>
